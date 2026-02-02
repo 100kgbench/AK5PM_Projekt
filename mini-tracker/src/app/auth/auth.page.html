@@ -1,0 +1,54 @@
+<ion-content class="ion-padding">
+  <div class="brand">
+    <img src="assets/logo.png" alt="Mini Tracker" class="logo" />
+    <div class="title">Mini Tracker</div>
+    <div class="subtitle">Přihlášení PINem</div>
+  </div>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        {{ mode === 'login' ? 'Přihlášení' : 'Registrace (nastavení PINu)' }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">PIN (4–6 číslic)</ion-label>
+        <ion-input
+          inputmode="numeric"
+          type="password"
+          maxlength="6"
+          [(ngModel)]="pin"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item *ngIf="mode === 'register'">
+        <ion-label position="stacked">PIN znovu</ion-label>
+        <ion-input
+          inputmode="numeric"
+          type="password"
+          maxlength="6"
+          [(ngModel)]="pin2"
+        ></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Pracuju...' : (mode === 'login' ? 'Přihlásit' : 'Zaregistrovat') }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        (click)="switchMode()"
+        [disabled]="loading"
+      >
+        {{ mode === 'login' ? 'Nemám PIN – Registrace' : 'Už mám PIN – Přihlášení' }}
+      </ion-button>
+
+      <ion-text color="danger" *ngIf="message">
+        <p style="margin-top: 10px;">{{ message }}</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Profil & Nastavení</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Profil</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Jméno</ion-label>
+        <ion-input placeholder="Zadej jméno" [(ngModel)]="userName"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="saveName()" [disabled]="loading">
+        Uložit jméno
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Statistiky</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div>Počet aktuálních úkolů: <b>{{ taskService.tasks.length }}</b></div>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>O aplikaci</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div>Mini Tracker – studentský projekt</div>
+      <div style="opacity: 0.8; margin-top: 6px;">
+        Aktivita dne: veřejné REST API přes proxy backend.
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Reset</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button
+        expand="block"
+        color="danger"
+        (click)="clearAll()"
+        [disabled]="loading"
+      >
+        Vymazat všechna data
+      </ion-button>
+      <div style="opacity: 0.8; margin-top: 8px;">
+        Smaže jméno i všechny úkoly z telefonu.
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+  <ion-card-header>
+    <ion-card-title>Zabezpečení</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-item>
+      <ion-label position="stacked">Starý PIN</ion-label>
+      <ion-input inputmode="numeric" type="password" maxlength="6" [(ngModel)]="oldPin"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Nový PIN</ion-label>
+      <ion-input inputmode="numeric" type="password" maxlength="6" [(ngModel)]="newPin"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Nový PIN znovu</ion-label>
+      <ion-input inputmode="numeric" type="password" maxlength="6" [(ngModel)]="newPin2"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="changePin()" [disabled]="loading">
+      Změnit PIN
+    </ion-button>
+
+    <div *ngIf="pinMsg" style="margin-top: 8px;">
+      {{ pinMsg }}
+    </div>
+
+    <ion-button expand="block" color="medium" (click)="logout()" [disabled]="loading">
+      Odhlásit se
+    </ion-button>
+  </ion-card-content>
+</ion-card>
+
+
+</ion-content>

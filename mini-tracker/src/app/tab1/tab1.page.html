@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+    {{ userName ? (userName + 'ovi dnešní úkoly') : 'Dnešní úkoly' }}
+</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item>
+    <ion-input
+      placeholder="Nový úkol"
+      [(ngModel)]="newTaskTitle"
+      (keyup.enter)="addTask()"
+    ></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="addTask()">
+    Přidat úkol
+  </ion-button>
+
+
+  <ion-list>
+    <ion-item *ngFor="let task of taskService.tasks">
+      <ion-checkbox
+       slot="start"
+       [checked]="task.completed"
+       (ionChange)="complete(task.id)">
+      </ion-checkbox>
+
+      <ion-label>
+        {{ task.title }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+

@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Generátor aktivit</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-button expand="block" color="secondary" (click)="loadActivity()" [disabled]="loading">
+    {{ loading ? 'Načítám aktivitu...' : 'Aktivita dne' }}
+  </ion-button>
+
+  <ion-button
+    expand="block"
+    color="tertiary"
+    (click)="addDailyActivityToTasks()"
+    [disabled]="!activity"
+  >
+    Přidat denní aktivitu do denních úkolů
+  </ion-button>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Aktivita</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div *ngIf="errorMsg">{{ errorMsg }}</div>
+
+      <div *ngIf="!errorMsg && !activity">
+        Zatím žádná aktivita. Klikni na „Aktivita dne“.
+      </div>
+
+      <div *ngIf="activity">
+        <div style="margin-bottom: 8px;">
+          {{ activity.activity }}
+        </div>
+        <div style="opacity: 0.8;">
+          Typ: {{ activity.type }} • Účastníci: {{ activity.participants }}
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

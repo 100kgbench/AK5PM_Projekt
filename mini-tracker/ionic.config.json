@@ -1,0 +1,7 @@
+{
+  "name": "mini-tracker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
